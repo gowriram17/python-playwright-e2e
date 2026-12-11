@@ -5,7 +5,9 @@ class CartPage:
 
         # Locators
         self.cart_link = page.locator(".shopping_cart_link")
-        self.cart_product_name = page.locator(".inventory_item_name")
+        self.cart_product_name = page.locator(
+        ".cart_item .inventory_item_name"
+        )
 
     # Open cart
     def open_cart(self):
