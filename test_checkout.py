@@ -1,58 +1,47 @@
-
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
-from pages.checkout_page import CheckoutPage
 from pages.cart_page import CartPage
+from pages.checkout_page import CheckoutPage
 
-def test_checkout_information():
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=False,
-            slow_mo=1000
-        )
 
-        page = browser.new_page()
-        page.goto("https://www.saucedemo.com/")
+def test_checkout_information(browser_page):
 
-        # Login using LoginPage
-        login_page = LoginPage(page)
-        login_page.login("standard_user", "secret_sauce")
+    page = browser_page
 
-        # Verify successful login
-        expect(page).to_have_url(
-            "https://www.saucedemo.com/inventory.html"
-        )
+    page.goto("https://www.saucedemo.com/")
 
-       
-        # Create ProductsPage object
-        products_page = ProductsPage(page)
-        # Add backpack to cart
-        products_page.add_backpack_to_cart()
+    # Login
+    login_page = LoginPage(page)
+    login_page.login("standard_user", "secret_sauce")
 
-        # Create CartPage object
-        cart_page = CartPage(page)
+    # Verify successful login
+    expect(page).to_have_url(
+        "https://www.saucedemo.com/inventory.html"
+    )
 
-        # Open cart
-        cart_page.open_cart()
+    # Add backpack to cart
+    products_page = ProductsPage(page)
+    products_page.add_backpack_to_cart()
 
-        # Create CheckoutPage object
-        checkout_page = CheckoutPage(page)
+    # Open cart
+    cart_page = CartPage(page)
+    cart_page.open_cart()
 
-        # Start checkout
-        checkout_page.start_checkout()
+    # Start checkout
+    checkout_page = CheckoutPage(page)
+    checkout_page.start_checkout()
 
-        # Enter customer information
-        checkout_page.enter_customer_info(
-            "Gowri",
-            "Kumar",
-            "48104"
-        )
+    # Enter customer information
+    checkout_page.enter_customer_info(
+        "Gowri",
+        "Kumar",
+        "48104"
+    )
 
-        # Verify checkout overview page
-        expect(page).to_have_url(
-            "https://www.saucedemo.com/checkout-step-two.html"
-        )
+    # Verify checkout overview page
+    expect(page).to_have_url(
+        "https://www.saucedemo.com/checkout-step-two.html"
+    )
 
-        print("POM checkout test passed!")
-
+    print("Fixture-based checkout test passed!")

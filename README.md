@@ -5,6 +5,8 @@ This project contains automated end-to-end (E2E) tests for the [SauceDemo](https
 
 The project follows the **Page Object Model (POM)** design pattern to improve code organization, reusability, and maintainability.
 
+It also uses a reusable Pytest fixture to manage the browser and automatically captures screenshots when a test fails.
+
 ## Technologies Used
 - Python
 - Playwright
@@ -22,6 +24,7 @@ python-playwright-e2e/
 │   ├── cart_page.py
 │   └── checkout_page.py
 │
+├── conftest.py
 ├── test_login.py
 ├── test_invalid_login.py
 ├── test_products.py
@@ -95,6 +98,22 @@ Run a specific test:
 ```bash
 pytest -v -s test_login.py
 ```
+
+## HTML Test Reports
+
+Generate an HTML report:
+
+```bash
+pytest -v -s --html=reports.html --self-contained-html
+```
+
+Open `reports.html` in a browser to review the test results.
+
+## Automatic Screenshots on Failure
+
+The project uses a Pytest hook in `conftest.py` to detect failed tests and automatically save screenshots in the `screenshots/` folder.
+
+This helps with debugging test failures.
 
 ## Test Results
 

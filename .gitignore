@@ -9,9 +9,9 @@ venv/
 __pycache__/
 *.pyc
 
-# Test reports
-report.html
-
+# Generated test artifacts
+reports.html
+screenshots/
 # Playwright artifacts
 test-results/
 playwright-report/

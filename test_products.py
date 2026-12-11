@@ -1,35 +1,29 @@
-
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
 
 
-def test_products_page():
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=False,
-            slow_mo=1000
-        )
+def test_products_page(browser_page):
 
-        page = browser.new_page()
-        page.goto("https://www.saucedemo.com/")
+    page = browser_page
 
-        # Login using LoginPage class
-        login_page = LoginPage(page)
-        login_page.login("standard_user", "secret_sauce")
+    page.goto("https://www.saucedemo.com/")
 
-        # Create ProductsPage object
-        products_page = ProductsPage(page)
+    # Login
+    login_page = LoginPage(page)
+    login_page.login("standard_user", "secret_sauce")
 
-        # Verify products page title
-        expect(page).to_have_url(
-            "https://www.saucedemo.com/inventory.html"
-        )
-        expect(products_page.page_title).to_have_text("Products")
+    # Create ProductsPage object
+    products_page = ProductsPage(page)
 
-        # Verify product count
-        expect(products_page.product_items).to_have_count(6)
+    # Verify products page title
+    expect(page).to_have_url(
+        "https://www.saucedemo.com/inventory.html"
+    )
 
-        print("POM products page test passed!")
+    expect(products_page.page_title).to_have_text("Products")
 
-        browser.close()
+    # Verify product count
+    expect(products_page.product_items).to_have_count(6)
+
+    print("Fixture-based products test passed!")

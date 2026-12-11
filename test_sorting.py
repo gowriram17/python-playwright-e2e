@@ -1,36 +1,28 @@
-
-from playwright.sync_api import sync_playwright
 from pages.login_page import LoginPage
 from pages.products_page import ProductsPage
 
 
-def test_sort_products_by_price_low_to_high():
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=False,
-            slow_mo=1000
-        )
+def test_sort_products_by_price_low_to_high(browser_page):
 
-        page = browser.new_page()
-        page.goto("https://www.saucedemo.com/")
+    page = browser_page
 
-        # Login
-        login_page = LoginPage(page)
-        login_page.login("standard_user", "secret_sauce")
+    page.goto("https://www.saucedemo.com/")
 
-        # Create ProductsPage object
-        products_page = ProductsPage(page)
+    # Login
+    login_page = LoginPage(page)
+    login_page.login("standard_user", "secret_sauce")
 
-        # Sort products by price
-        products_page.sort_by_price_low_to_high()
+    # Create ProductsPage object
+    products_page = ProductsPage(page)
 
-        # Get sorted prices
-        prices = products_page.get_product_prices()
+    # Sort products by price
+    products_page.sort_by_price_low_to_high()
 
-        # Verify ascending order
-        assert prices == sorted(prices)
+    # Get sorted prices
+    prices = products_page.get_product_prices()
 
-        print("POM sorting test passed!")
-        print("Sorted prices:", prices)
+    # Verify ascending order
+    assert prices == sorted(prices)
 
-        browser.close()
+    print("Fixture-based sorting test passed!")
+    print("Sorted prices:", prices)

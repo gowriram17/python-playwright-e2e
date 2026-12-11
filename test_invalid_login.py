@@ -1,30 +1,24 @@
-
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect
 from pages.login_page import LoginPage
 
 
-def test_invalid_login():
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=False,
-            slow_mo=1000
-        )
+def test_invalid_login(browser_page):
 
-        page = browser.new_page()
-        page.goto("https://www.saucedemo.com/")
+    page = browser_page
 
-        # Create LoginPage object
-        login_page = LoginPage(page)
+    page.goto("https://www.saucedemo.com/")
 
-        # Attempt login with incorrect password
-        login_page.login("standard_user", "wrong_password")
+    # Create LoginPage object
+    login_page = LoginPage(page)
 
-        # Verify error message
-        expect(login_page.error_message).to_be_visible()
-        expect(login_page.error_message).to_contain_text(
-            "Username and password do not match"
-        )
+    # Perform login with incorrect password
+    login_page.login("standard_user", "wrong_password")
 
-        print("POM invalid login test passed!")
+    # Verify error message
+    expect(login_page.error_message).to_be_visible()
 
-        browser.close()
+    expect(login_page.error_message).to_contain_text(
+        "Username and password do not match"
+    )
+
+    print("Fixture-based invalid login test passed!")
