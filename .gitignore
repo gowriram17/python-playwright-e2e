@@ -1,0 +1,17 @@
+# Virtual environment
+venv/
+.venv/
+
+# Pytest cache
+.pytest_cache/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Test reports
+report.html
+
+# Playwright artifacts
+test-results/
+playwright-report/
