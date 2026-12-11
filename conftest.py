@@ -9,8 +9,8 @@ def browser_page(request):
     with sync_playwright() as p:
 
         browser = p.chromium.launch(
-            headless=False,
-            slow_mo=1000
+            headless=bool(os.getenv("CI")),
+            slow_mo=0 if os.getenv("CI") else 1000
         )
 
         page = browser.new_page()
