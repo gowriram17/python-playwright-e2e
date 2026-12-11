@@ -49,7 +49,7 @@ python-playwright-e2e/
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/gowriram17/python-playwright-e2e.git
 ```
 
 Navigate to the project directory:
